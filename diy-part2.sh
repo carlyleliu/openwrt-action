@@ -134,6 +134,18 @@ CONFIG_PACKAGE_luci-app-nlbwmon=y
 CONFIG_PACKAGE_luci-app-vlmcsd=y
 EOF
 
+# ===== N5105 + I226 网卡优化 =====
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_kmod-igc=y
+CONFIG_PACKAGE_kmod-ipt-offload=y
+CONFIG_PACKAGE_kmod-nft-offload=y
+CONFIG_PACKAGE_kmod-mdio-devres=y
+CONFIG_PACKAGE_kmod-ptp=y
+CONFIG_PACKAGE_ethtool=y
+CONFIG_PACKAGE_irqbalance=y
+CONFIG_PACKAGE_luci-app-statistics=y
+EOF
+
 # ============================================
 # 📶 RM520N-GL 5G USB Dongle 专属
 # ============================================

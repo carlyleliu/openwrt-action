@@ -65,10 +65,25 @@ jobs:
         $GITHUB_WORKSPACE/$DIY_P1_SH
 
     - name: Update feeds
-      run: cd openwrt && ./scripts/feeds update -a
+      run: |
+        cd openwrt
+        echo "==== feeds.conf.default ===="
+        cat feeds.conf.default
+        echo "============================="
+        FAILED=""
+        while IFS= read -r line; do
+          [[ "$line" =~ ^#.*$ ]] && continue
+          [[ -z "$line" ]] && continue
+          FEED_NAME=$(echo "$line" | awk '{print $2}')
+          echo ">>> Updating feed: $FEED_NAME"
+          ./scripts/feeds update "$FEED_NAME" 2>&1 || FAILED="$FAILED $FEED_NAME"
+        done < feeds.conf.default
+        if [ -n "$FAILED" ]; then
+          echo "Some feeds failed:$FAILED, continuing..."
+        fi
 
     - name: Install feeds
-      run: cd openwrt && ./scripts/feeds install -a
+      run: cd openwrt && ./scripts/feeds install -a -f
 
     - name: Load custom configuration
       run: |

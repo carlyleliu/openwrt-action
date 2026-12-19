@@ -18,3 +18,120 @@ sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/M
 
 # Modify hostname
 sed -i 's/OpenWrt/CarlyleLiu/g' package/base-files/files/bin/config_generate
+
+# ============================================
+# Target: Intel N5105 x86_64
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_TARGET_x86=y
+CONFIG_TARGET_x86_64=y
+CONFIG_TARGET_x86_64_Generic=y
+CONFIG_TARGET_BOARD="generic"
+EOF
+
+# ============================================
+# 固件分区（N5105 128G SSD 给够空间）
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_TARGET_ROOTFS_PARTSIZE=1024
+CONFIG_TARGET_ROOTFS_EXT4FS=y
+CONFIG_TARGET_ROOTFS_SQUASHFS=n
+CONFIG_TARGET_ROOTFS_PUBKEY=y
+CONFIG_TARGET_ROOTFS_CPIOGZ=y
+CONFIG_TARGET_ROOTFS_INCLUDE_KERNEL=y
+CONFIG_TARGET_ROOTFS_INCLUDE_FS=y
+CONFIG_TARGET_ROOTFS_PART=y
+EOF
+
+# ============================================
+# 🐳 Docker 全家桶
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_docker=y
+CONFIG_PACKAGE_dockerd=y
+CONFIG_PACKAGE_docker-compose=y
+CONFIG_PACKAGE_docker-logrotate=y
+CONFIG_PACKAGE_docker-init=y
+CONFIG_PACKAGE_luci-app-dockerman=y
+CONFIG_PACKAGE_luci-lib-docker=y
+CONFIG_PACKAGE_bridge=y
+CONFIG_PACKAGE_fuse-overlayfs=y
+CONFIG_PACKAGE_pigz=y
+EOF
+
+# ============================================
+# 📂 网盘
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-app-alist=y
+CONFIG_PACKAGE_luci-app-cloudreve=y
+CONFIG_PACKAGE_alist=y
+CONFIG_PACKAGE_cloudreve=y
+CONFIG_PACKAGE_aria2=y
+CONFIG_PACKAGE_luci-app-aria2=y
+EOF
+
+# ============================================
+# 🌐 内网穿透
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-app-frpc=y
+CONFIG_PACKAGE_frpc=y
+CONFIG_PACKAGE_luci-app-zerotier=y
+CONFIG_PACKAGE_zerotier=y
+CONFIG_PACKAGE_luci-app-tailscale=y
+CONFIG_PACKAGE_tailscale=y
+CONFIG_PACKAGE_tailscaled=y
+EOF
+
+# ============================================
+# 🚀 网络优化
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-app-fullconenat=y
+CONFIG_PACKAGE_luci-app-eqos=y
+CONFIG_PACKAGE_luci-app-nat66=y
+CONFIG_PACKAGE_luci-app-flowoffload=y
+CONFIG_PACKAGE_luci-app-sqm=y
+CONFIG_PACKAGE_sqm-scripts=y
+CONFIG_PACKAGE_tcping=y
+CONFIG_PACKAGE_nload=y
+EOF
+
+# ============================================
+# 🔒 科学上网（PassWall2 为主）
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-app-passwall2=y
+CONFIG_PACKAGE_luci-app-passwall2_I18N_zh-cn=y
+CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_NEXT=y
+CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_SING_BOX=y
+CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_XRAY=y
+EOF
+
+# ============================================
+# 🧱 去广告 + DNS
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-app-adguardhome=y
+CONFIG_PACKAGE_adguardhome=y
+CONFIG_PACKAGE_luci-app-hosts=y
+CONFIG_PACKAGE_luci-app-dnsmasq-full=y
+CONFIG_PACKAGE_dnsmasq-full=y
+EOF
+
+# ============================================
+# 🎨 美化 + 实用工具
+# ============================================
+cat >> .config << 'EOF'
+CONFIG_PACKAGE_luci-theme-argon=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_ttyd=y
+CONFIG_PACKAGE_luci-app-filetransfer=y
+CONFIG_PACKAGE_luci-app-cpufreq=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-nlbwmon=y
+CONFIG_PACKAGE_luci-app-vlmcsd=y
+EOF
+
+echo "==== diy-part2.sh done, .config prepared ===="

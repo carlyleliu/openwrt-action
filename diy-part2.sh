@@ -134,4 +134,42 @@ CONFIG_PACKAGE_luci-app-nlbwmon=y
 CONFIG_PACKAGE_luci-app-vlmcsd=y
 EOF
 
+# ============================================
+# 📶 RM520N-GL 5G USB Dongle 专属
+# ============================================
+cat >> .config << 'EOF'
+# 1. USB 核心驱动（必须）
+CONFIG_PACKAGE_kmod-usb2=y
+CONFIG_PACKAGE_kmod-usb3=y
+CONFIG_PACKAGE_kmod-usb-serial=y
+CONFIG_PACKAGE_kmod-usb-serial-option=y
+CONFIG_PACKAGE_kmod-usb-serial-qualcomm=y
+CONFIG_PACKAGE_kmod-usb-acm=y
+CONFIG_PACKAGE_kmod-usb-net=y
+CONFIG_PACKAGE_kmod-usb-net-rndis=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+
+# 2. WWAN 框架（QMI/MBIM）
+CONFIG_PACKAGE_kmod-wwan=y
+CONFIG_PACKAGE_kmod-qmi_bridge=y
+CONFIG_PACKAGE_kmod-cdc_mbim=y
+CONFIG_PACKAGE_kmod-mhi-bus=y
+
+# 3. 用户态工具
+CONFIG_PACKAGE_uqmi=y
+CONFIG_PACKAGE_umbim=y
+CONFIG_PACKAGE_curl=y
+CONFIG_PACKAGE_jq=y
+CONFIG_PACKAGE_atinout=y
+CONFIG_PACKAGE_kmod-serial-232=y
+
+# 4. LuCI 界面
+CONFIG_PACKAGE_luci-proto-qmi=y
+CONFIG_PACKAGE_luci-proto-mbim=y
+CONFIG_PACKAGE_luci-proto-ncm=y
+CONFIG_PACKAGE_luci-app-sms-tool=y
+CONFIG_PACKAGE_sms-tool=y
+CONFIG_PACKAGE_luci-app-usb-modem=y   # USB Modem 管理
+EOF
+
 echo "==== diy-part2.sh done, .config prepared ===="

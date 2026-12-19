@@ -172,4 +172,15 @@ CONFIG_PACKAGE_sms-tool=y
 CONFIG_PACKAGE_luci-app-usb-modem=y   # USB Modem 管理
 EOF
 
+# ===== Samba 文件共享（N5105 当轻量 NAS）=====
+cat >> .config << 'EOF'
+# Samba 服务端（4.x 是目前最稳定的版本）
+CONFIG_PACKAGE_luci-app-samba4=y
+CONFIG_PACKAGE_samba4=y
+CONFIG_PACKAGE_samba4-libs=y
+CONFIG_PACKAGE_samba4-common=y
+CONFIG_PACKAGE_samba4-server=y
+CONFIG_PACKAGE_samba4-client=y
+EOF
+
 echo "==== diy-part2.sh done, .config prepared ===="

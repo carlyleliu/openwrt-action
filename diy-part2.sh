@@ -19,6 +19,9 @@ sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/M
 # Modify hostname
 sed -i 's/OpenWrt/CarlyleLiu/g' package/base-files/files/bin/config_generate
 
+# Fix file conflict between luci-app-tailscale and tailscale under apk
+sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d' feeds/packages/net/tailscale/Makefile
+
 # ============================================
 # Target: Intel N5105 x86_64
 # ============================================

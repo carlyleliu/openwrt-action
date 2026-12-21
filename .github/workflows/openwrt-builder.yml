@@ -83,7 +83,12 @@ jobs:
         fi
 
     - name: Install feeds
-      run: cd openwrt && ./scripts/feeds install -a -f
+      run: |
+        cd openwrt
+        # Remove core system packages from small8 to prevent overriding LEDE core (fixes apk user creation / dnsmasq / config_generate)
+        rm -rf feeds/small8/base-files feeds/small8/dnsmasq feeds/small8/firewall feeds/small8/firewall4 feeds/small8/opkg feeds/small8/nftables
+        ./scripts/feeds update -i
+        ./scripts/feeds install -a
 
     - name: Load custom configuration
       run: |

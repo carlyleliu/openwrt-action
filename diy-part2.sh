@@ -14,13 +14,17 @@
 sed -i 's/192.168.1.1/192.168.8.1/g' package/base-files/files/bin/config_generate
 
 # Modify default theme
-sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/Makefile
+[ -f feeds/luci/collections/luci/Makefile ] && sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/Makefile
+[ -f feeds/luci/collections/luci-light/Makefile ] && sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci-light/Makefile
 
-# Modify hostname
-sed -i 's/OpenWrt/CarlyleLiu/g' package/base-files/files/bin/config_generate
+# Modify hostname (LEDE defaults to 'LEDE', upstream OpenWrt defaults to 'OpenWrt')
+sed -i "s/hostname='[^']*'/hostname='CarlyleLiu'/g" package/base-files/files/bin/config_generate
+
+echo "==== Verify config_generate IP & hostname ===="
+grep -E "192\.168\.|hostname=" package/base-files/files/bin/config_generate || true
 
 # Fix file conflict between luci-app-tailscale and tailscale under apk
-sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d' feeds/packages/net/tailscale/Makefile
+[ -f feeds/packages/net/tailscale/Makefile ] && sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d' feeds/packages/net/tailscale/Makefile
 
 # ============================================
 # Target: Intel N5105 x86_64
@@ -28,8 +32,7 @@ sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d' feeds/packages
 cat >> .config << 'EOF'
 CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
-CONFIG_TARGET_x86_64_Generic=y
-CONFIG_TARGET_BOARD="generic"
+CONFIG_TARGET_x86_64_DEVICE_generic=y
 EOF
 
 # ============================================
@@ -38,7 +41,7 @@ EOF
 cat >> .config << 'EOF'
 CONFIG_TARGET_ROOTFS_PARTSIZE=1024
 CONFIG_TARGET_ROOTFS_EXT4FS=y
-CONFIG_TARGET_ROOTFS_SQUASHFS=n
+# CONFIG_TARGET_ROOTFS_SQUASHFS is not set
 CONFIG_TARGET_ROOTFS_PUBKEY=y
 CONFIG_TARGET_ROOTFS_CPIOGZ=y
 CONFIG_TARGET_ROOTFS_INCLUDE_KERNEL=y
@@ -119,7 +122,7 @@ cat >> .config << 'EOF'
 CONFIG_PACKAGE_luci-app-adguardhome=y
 CONFIG_PACKAGE_adguardhome=y
 CONFIG_PACKAGE_luci-app-hosts=y
-CONFIG_PACKAGE_luci-app-dnsmasq-full=y
+# CONFIG_PACKAGE_dnsmasq is not set
 CONFIG_PACKAGE_dnsmasq-full=y
 EOF
 
@@ -184,7 +187,7 @@ CONFIG_PACKAGE_luci-proto-mbim=y
 CONFIG_PACKAGE_luci-proto-ncm=y
 CONFIG_PACKAGE_luci-app-sms-tool=y
 CONFIG_PACKAGE_sms-tool=y
-CONFIG_PACKAGE_luci-app-usb-modem=y   # USB Modem 管理
+CONFIG_PACKAGE_luci-app-usb-modem=y
 EOF
 
 # ===== Samba 文件共享（N5105 当轻量 NAS）=====

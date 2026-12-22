@@ -41,12 +41,8 @@ EOF
 cat >> .config << 'EOF'
 CONFIG_TARGET_ROOTFS_PARTSIZE=1024
 CONFIG_TARGET_ROOTFS_EXT4FS=y
-# CONFIG_TARGET_ROOTFS_SQUASHFS is not set
-CONFIG_TARGET_ROOTFS_PUBKEY=y
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
 CONFIG_TARGET_ROOTFS_CPIOGZ=y
-CONFIG_TARGET_ROOTFS_INCLUDE_KERNEL=y
-CONFIG_TARGET_ROOTFS_INCLUDE_FS=y
-CONFIG_TARGET_ROOTFS_PART=y
 EOF
 
 # ============================================
@@ -167,10 +163,11 @@ CONFIG_PACKAGE_kmod-usb-net=y
 CONFIG_PACKAGE_kmod-usb-net-rndis=y
 CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
 
-# 2. WWAN 框架（QMI/MBIM）
+# 2. WWAN 框架（QMI/MBIM/NCM）
 CONFIG_PACKAGE_kmod-wwan=y
-CONFIG_PACKAGE_kmod-qmi_bridge=y
-CONFIG_PACKAGE_kmod-cdc_mbim=y
+CONFIG_PACKAGE_kmod-usb-net-qmi-wwan=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-mbim=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
 CONFIG_PACKAGE_kmod-mhi-bus=y
 
 # 3. 用户态工具
@@ -179,7 +176,6 @@ CONFIG_PACKAGE_umbim=y
 CONFIG_PACKAGE_curl=y
 CONFIG_PACKAGE_jq=y
 CONFIG_PACKAGE_atinout=y
-CONFIG_PACKAGE_kmod-serial-232=y
 
 # 4. LuCI 界面
 CONFIG_PACKAGE_luci-proto-qmi=y

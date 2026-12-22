@@ -27,15 +27,6 @@ grep -E "192\.168\.|hostname=" package/base-files/files/bin/config_generate || t
 [ -f feeds/packages/net/tailscale/Makefile ] && sed -i '/\/etc\/init\.d\/tailscale/d;/\/etc\/config\/tailscale/d' feeds/packages/net/tailscale/Makefile
 
 # ============================================
-# Target: Intel N5105 x86_64
-# ============================================
-cat >> .config << 'EOF'
-CONFIG_TARGET_x86=y
-CONFIG_TARGET_x86_64=y
-CONFIG_TARGET_x86_64_DEVICE_generic=y
-EOF
-
-# ============================================
 # 固件分区（N5105 128G SSD 给够空间）
 # ============================================
 cat >> .config << 'EOF'

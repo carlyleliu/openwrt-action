@@ -96,10 +96,10 @@ EOF
 # ============================================
 cat >> .config << 'EOF'
 CONFIG_PACKAGE_luci-app-passwall2=y
-CONFIG_PACKAGE_luci-app-passwall2_I18N_zh-cn=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_NEXT=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_SING_BOX=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_XRAY=y
+CONFIG_PACKAGE_luci-i18n-passwall2-zh-cn=y
+CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_SingBox=y
+CONFIG_PACKAGE_sing-box=y
+CONFIG_PACKAGE_xray-core=y
 EOF
 
 # ============================================
